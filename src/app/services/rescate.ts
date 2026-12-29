@@ -16,7 +16,7 @@ export interface Rescate {
 })
 export class RescateService {
   private http = inject(HttpClient);
-  private apiUrl = 'http://localhost:8080/rescates';
+  private apiUrl = 'https://rescates-backend.onrender.com/rescates';
 
   listar(): Observable<Rescate[]> {
     return this.http.get<Rescate[]>(this.apiUrl);
