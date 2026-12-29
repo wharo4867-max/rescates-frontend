@@ -1,0 +1,61 @@
+﻿<section class="list-header">
+  <div>
+    <h1>Listado de Casos</h1>
+    <p>Consulta y administra los rescates registrados.</p>
+  </div>
+
+  <button class="new-button" routerLink="/registrar-rescate">
+    + Registrar rescate
+  </button>
+</section>
+
+<div *ngIf="cargando" class="message">Cargando rescates...</div>
+<div *ngIf="error" class="message error">{{ error }}</div>
+
+<div class="table-container" *ngIf="!cargando && !error">
+  <table>
+    <thead>
+      <tr>
+        <th>Título</th>
+        <th>Categoría</th>
+        <th>Urgencia</th>
+        <th>Estado</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let rescate of rescates">
+        <td>
+          <strong>{{ rescate.titulo }}</strong>
+          <small>{{ rescate.descripcion }}</small>
+        </td>
+        <td>{{ rescate.categoria }}</td>
+        <td>
+          <span class="urgency" [ngClass]="rescate.urgencia.toLowerCase()">
+            {{ rescate.urgencia }}
+          </span>
+        </td>
+        <td>
+          <select
+            class="status-select"
+            [ngModel]="rescate.estado"
+            (ngModelChange)="cambiarEstado(rescate, $event)">
+            <option value="Rescatado">Rescatado</option>
+            <option value="En Tratamiento">En Tratamiento</option>
+            <option value="En Adopción">En Adopción</option>
+            <option value="Adoptado">Adoptado</option>
+          </select>
+        </td>
+        <td class="actions">
+          <button class="edit-button" (click)="editar(rescate)">Editar</button>
+          <button class="delete-button" (click)="eliminar(rescate)">Eliminar</button>
+        </td>
+      </tr>
+
+      <tr *ngIf="rescates.length === 0">
+        <td colspan="5" class="empty">No hay casos de rescate registrados.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

@@ -1,0 +1,109 @@
+﻿.form-header {
+  margin-bottom: 25px;
+}
+
+.form-header h1 {
+  margin: 0 0 8px;
+  color: #17324d;
+  font-size: 28px;
+  font-weight: 800;
+}
+
+.form-header p {
+  margin: 0;
+  color: #718096;
+}
+
+.rescue-form {
+  max-width: 800px;
+  padding: 30px;
+  background: #ffffff;
+  border-radius: 15px;
+  box-shadow: 0 5px 20px rgba(23, 50, 77, 0.07);
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  color: #29445d;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #d5dee8;
+  border-radius: 8px;
+  background: #fbfcfe;
+  color: #263b50;
+  outline: none;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+  border-color: #17a2a4;
+  box-shadow: 0 0 0 3px rgba(23, 162, 164, 0.12);
+}
+
+.form-group textarea {
+  resize: vertical;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 10px;
+}
+
+.form-actions button {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 8px;
+  background: #17a2a4;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.form-actions button:hover {
+  background: #128486;
+}
+
+.form-actions button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.form-message.error {
+  color: #b42318;
+  font-size: 14px;
+}
+
+@media (max-width: 600px) {
+  .rescue-form {
+    padding: 20px;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .form-header h1 {
+    font-size: 23px;
+  }
+}

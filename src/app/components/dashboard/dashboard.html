@@ -1,0 +1,37 @@
+﻿
+<section class="dashboard-header">
+  <h1>Dashboard del Sistema de Rescates</h1>
+  <p>Resumen general de los casos de rescate de animales.</p>
+</section>
+
+<div *ngIf="cargando" class="message">
+  Cargando información...
+</div>
+
+<div *ngIf="error" class="message error">
+  {{ error }}
+</div>
+
+<section class="stats-grid" *ngIf="!cargando && !error">
+
+  <article class="stat-card total">
+    <span>Total de rescates</span>
+    <strong>{{ totalRescates }}</strong>
+  </article>
+
+  <article class="stat-card rescued">
+    <span>Rescatados</span>
+    <strong>{{ rescatados }}</strong>
+  </article>
+
+  <article class="stat-card treatment">
+    <span>En tratamiento</span>
+    <strong>{{ enTratamiento }}</strong>
+  </article>
+
+  <article class="stat-card adoption">
+    <span>En adopción</span>
+    <strong>{{ enAdopcion }}</strong>
+  </article>
+
+</section>

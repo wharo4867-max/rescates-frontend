@@ -1,0 +1,149 @@
+﻿.list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.list-header h1 {
+  margin: 0 0 8px;
+  color: #17324d;
+  font-size: 28px;
+  font-weight: 800;
+}
+
+.list-header p {
+  margin: 0;
+  color: #718096;
+}
+
+.new-button,
+.edit-button,
+.delete-button {
+  padding: 10px 14px;
+  border: none;
+  border-radius: 7px;
+  color: white;
+  font-weight: 700;
+}
+
+.new-button {
+  background: #17a2a4;
+  white-space: nowrap;
+}
+
+.new-button:hover {
+  background: #128486;
+}
+
+.table-container {
+  overflow-x: auto;
+  background: white;
+  border-radius: 13px;
+  box-shadow: 0 5px 20px rgba(23, 50, 77, 0.07);
+}
+
+table {
+  width: 100%;
+  min-width: 750px;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 16px;
+  text-align: left;
+  border-bottom: 1px solid #e8edf2;
+}
+
+th {
+  background: #edf3f8;
+  color: #29445d;
+  font-size: 13px;
+}
+
+td {
+  color: #526579;
+  font-size: 14px;
+}
+
+td small {
+  display: block;
+  max-width: 220px;
+  margin-top: 5px;
+  color: #8493a3;
+}
+
+.urgency {
+  padding: 5px 9px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.urgency.alta {
+  background: #fde8e7;
+  color: #b42318;
+}
+
+.urgency.media {
+  background: #fff1d9;
+  color: #a76612;
+}
+
+.urgency.baja {
+  background: #e5f5ef;
+  color: #18734f;
+}
+
+.status-select {
+  max-width: 165px;
+  padding: 8px;
+  border: 1px solid #d5dee8;
+  border-radius: 7px;
+  background: white;
+  color: #29445d;
+}
+
+.actions {
+  white-space: nowrap;
+}
+
+.edit-button {
+  margin-right: 6px;
+  background: #3678b8;
+}
+
+.delete-button {
+  background: #d9534f;
+}
+
+.empty {
+  padding: 30px;
+  text-align: center;
+  color: #8493a3;
+}
+
+.message {
+  padding: 15px;
+  border-radius: 9px;
+  background: #e8f1fb;
+  color: #245987;
+}
+
+.message.error {
+  background: #fdebea;
+  color: #b42318;
+}
+
+@media (max-width: 600px) {
+  .list-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .list-header h1 {
+    font-size: 23px;
+  }
+}

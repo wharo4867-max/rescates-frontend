@@ -1,0 +1,31 @@
+﻿:host {
+  display: block;
+  min-height: 100vh;
+}
+
+.main-content {
+  width: 90%;
+  max-width: 1250px;
+  min-height: calc(100vh - 150px);
+  margin: 0 auto;
+  padding: 35px 0 50px;
+}
+
+.footer {
+  padding: 22px 5%;
+  background: #17324d;
+  color: #dce6ef;
+  text-align: center;
+  font-size: 13px;
+}
+
+.footer p {
+  margin: 0;
+}
+
+@media (max-width: 600px) {
+  .main-content {
+    width: 92%;
+    padding-top: 24px;
+  }
+}

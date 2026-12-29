@@ -1,0 +1,20 @@
+﻿<header class="navbar">
+  <a class="brand" routerLink="/">
+    <span class="brand-icon">🐾</span>
+    <span>Rescate<span class="brand-highlight">Animal</span></span>
+  </a>
+
+  <nav class="nav-links">
+    <a routerLink="/dashboard" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+      Inicio
+    </a>
+    <a routerLink="/registrar-rescate" routerLinkActive="active">
+      Registrar rescate
+    </a>
+    <a routerLink="/lista-rescates" routerLinkActive="active">
+      Lista de rescates
+    </a>
+  </nav>
+
+  <span class="nav-label">Sistema de gestión</span>
+</header>

@@ -1,0 +1,67 @@
+﻿<section class="form-header">
+  <h1>{{ id ? 'Actualizar rescate' : 'Registrar nuevo rescate' }}</h1>
+  <p>Complete la información del animal rescatado.</p>
+</section>
+
+<form #formulario="ngForm" (ngSubmit)="guardar()" class="rescue-form">
+  <div class="form-group">
+    <label for="titulo">Título del rescate</label>
+    <input
+      id="titulo"
+      name="titulo"
+      type="text"
+      [(ngModel)]="rescate.titulo"
+      required
+      maxlength="100"
+      placeholder="Ej. Rescate de perro en la calle">
+  </div>
+
+  <div class="form-group">
+    <label for="descripcion">Descripción</label>
+    <textarea
+      id="descripcion"
+      name="descripcion"
+      [(ngModel)]="rescate.descripcion"
+      required
+      rows="4"
+      placeholder="Describa la situación del animal..."></textarea>
+  </div>
+
+  <div class="form-row">
+    <div class="form-group">
+      <label for="categoria">Categoría</label>
+      <select id="categoria" name="categoria" [(ngModel)]="rescate.categoria" required>
+        <option value="Perro">Perro</option>
+        <option value="Gato">Gato</option>
+        <option value="Silvestre">Silvestre</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="urgencia">Urgencia</label>
+      <select id="urgencia" name="urgencia" [(ngModel)]="rescate.urgencia" required>
+        <option value="Alta">Alta</option>
+        <option value="media">Media</option>
+        <option value="Baja">Baja</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label for="estado">Estado del rescate</label>
+    <select id="estado" name="estado" [(ngModel)]="rescate.estado" required>
+      <option value="Rescatado">Rescatado</option>
+      <option value="En Tratamiento">En Tratamiento</option>
+      <option value="En Adopción">En Adopción</option>
+      <option value="Adoptado">Adoptado</option>
+    </select>
+  </div>
+
+  <p *ngIf="error" class="form-message error">{{ error }}</p>
+
+  <div class="form-actions">
+    <button type="submit" [disabled]="formulario.invalid || guardando">
+      {{ guardando ? 'Guardando...' : (id ? 'Actualizar rescate' : 'Registrar rescate') }}
+    </button>
+  </div>
+</form>
